@@ -1,7 +1,7 @@
 # __Software Engineering Task__
 
 - ## __Problem__:
-	Some kids (especially those with special needs) require a lot of repetition when learning new information or skills. Traditional education methods like pen and paper can make this process slow and inefficient while also lacking in interactivity and ease of improvement.
+	Some kids (__especially those with special needs__) require a lot of repetition when learning new information or skills. Traditional education methods like pen and paper can make this process slow and inefficient while also lacking in interactivity and ease of improvement.
 
 - ## __Software Development Lifecycle (SDLC)__
 
@@ -43,7 +43,7 @@
 
 
 		3. __Use Case Diagrams__:
-			```puml
+			```plantuml
 				@startuml Use Cases
 				left to right direction
 				skinparam packageStyle rectangle
@@ -101,6 +101,94 @@
 				@enduml
 			```
 
+		4. Class Diagram
+			```plantuml
+				@startuml Class Diagram
+				skinparam shadowing false
+				skinparam ArrowColor #666666
+				skinparam classAttributeIconSize 0
+				skinparam ClassFontStyle bold
+				skinparam ClassBorderColor #808080
+
+				abstract class Test #EDEDFC;line:5B4FBF;text:3B3086 {
+				- questions : int
+				- correct : int
+				- question : string | list
+				- answer : boolean | null
+				--
+				+ questions : int [get/set]
+				+ correct : int [get/set]
+				+ question : string | list [get/set]
+				+ answer : boolean [get/set]
+				+ getScore() : {q, c}
+				{abstract} + generateQuestion() : void
+				{abstract} + VerifyAnswer(answer) : void
+				}
+
+				class LanguageSelectTest #E0F5EC;line:0F6E56;text:085041 {
+				- m0 : string
+				- f0 : string
+				- m1 : string
+				- f1 : string
+				- imgDir : string
+				- usedNames : list
+				- lastUsedName : string
+				--
+				+ m0 : string [get]
+				+ f0 : string [get]
+				+ m1 : string [get]
+				+ f1 : string [get]
+				+ imgDir : string [get]
+				+ usedNames : list [get/set]
+				+ lastUsedName : string [get/set]
+				+ generateQuestion() : void
+				+ displayQuestion(mode) : void
+				+ VerifyAnswer(mode, answer) : void
+				}
+
+				class LanguageTypeTest #E0F5EC;line:0F6E56;text:085041 {
+				- m0 : string
+				- f0 : string
+				- m1 : string
+				- f1 : string
+				- imgDir : string
+				- usedNames : list
+				- lastUsedName : string
+				--
+				+ m0 : string [get]
+				+ f0 : string [get]
+				+ m1 : string [get]
+				+ f1 : string [get]
+				+ imgDir : string [get]
+				+ usedNames : list [get/set]
+				+ lastUsedName : string [get/set]
+				+ generateQuestion() : void
+				+ displayQuestion(mode) : void
+				+ VerifyAnswer(mode, answer) : void
+				}
+
+				class mathEquationsTest #FAECE7;line:993C1D;text:712B13 {
+				- OP : string
+				- num0 : string
+				- num1 : string
+				- l : int
+				--
+				+ generateQuestion() : void
+				+ VerifyAnswer(question, answer) : void
+				}
+
+				class mathWritingTest #FAECE7;line:993C1D;text:712B13 {
+				+ generateQuestion() : void
+				+ VerifyAnswer(answer) : void
+				}
+
+				Test <|-- LanguageSelectTest : <<inherit>>
+				Test <|-- LanguageTypeTest : <<inherit>>
+				Test <|-- mathEquationsTest : <<inherit>>
+				Test <|-- mathWritingTest : <<inherit>>
+				@enduml
+			```
+
 	2. ### __Design__:
 
 		1. __UX__: I designed the site's look by deciding each page's widgets' color, size, and positioning (including margins and padding) and its use of images, followed by writing the CSS to apply it.
@@ -111,15 +199,17 @@
 
 		1. I used Visual Studio Code as my code editor.
 
-		2. The site was written in HTML5 with the code written in JavaScript.
+		2. The site was written in HTML5 and PHP with the code written in JavaScript and Python.
 
 		3. Layout and design were applied through CSS.
 
 		4. The code was written following the plans laid out during the design phase.
 
+		5. The site was run on a Python server first folowed by a MAMP one.
+
 	4. ### __Testing__:
 
-		1. The site was temporarily hosted on a Python server.
+		1. The site's cuurent server was made live.
 
 		2. All functions of the site were tested by me first, followed by further testing by a volunteer tester with both of us taking notes about how well the site worked.
 
@@ -129,10 +219,10 @@
 
 	5. ### __Maintenance__:
 
-		1. The site (_in a purely static form_) is currently hosted at GitHub and is live at this github.io [page](https://specialsupportsuite.github.io/EducationSupportSystem/).
+		1. The site (__in a purely static form__) was hosted at GitHub and was live at this github.io [page](https://specialsupportsuite.github.io/EducationSupportSystem/).
 
-		2. The link was given to a few known friends and relatives to use before its full release for the purpose of beta testing and providing feedback.
+		2. That link was given to a few known friends and relatives to use before its full release for the purpose of beta testing and providing feedback.
+		
+		3. A localhost server currently hosts the full site (__including dynamic content and functions__).
 
-		3. A localhost server currently hosts the full site (including dynamic content and functions).
-
-		4. Access to this server was provided to a few known friends and relatives to use before its full release for the purpose of beta testing and providing feedback.
+		4. Access to the server was provided to a few known friends and relatives to use before its full release for the purpose of beta testing and providing feedback.
