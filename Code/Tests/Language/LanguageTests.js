@@ -3,14 +3,13 @@ import {Test} from '../TestsClass.js'
 function getCookie(name) {
 	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]*)'))
 	return cookie ? cookie[2]: null}
-function setCookie(name, value='', expires=new Date(Date.now() + 365*24*60*60*1000)) {
-	document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`
-}
+function setCookie(name, value='', path='', expires=new Date(Date.now() + 31536000000)) {
+	if (path == '/') {document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=/`}
+	else{document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`}}
 function deleteCookies() {
 	if (!document.cookie) return
-	console.log(document.cookie)
 	document.cookie.split('; ').forEach(function(cookie) {
-		setCookie(cookie.split('=')[0], '', new Date(0))
+		setCookie(cookie.split('=')[0], '', '', new Date(0))
 	})}
 
 export class LanguageSelectTest extends Test {
@@ -212,17 +211,20 @@ export class LanguageTypeTest extends Test {
 }
 
 let currentTest = null
+let logName = ''
 if (getCookie('langTest') === 'Select') {
 	if (getCookie('langMode') === 'heShe') {currentTest = new LanguageSelectTest('مذكر', 'مونث', 'هذا', 'هذه', 'HeShe')}
 	else {currentTest = new LanguageSelectTest('مثنى مذكر', 'مثنى مونث', 'هذان', 'هاتان', 'Double')}
+	logName = 'LanguageSelectLog'
 } else {
 	if (getCookie('langMode') === 'heShe') {currentTest = new LanguageTypeTest('مذكر', 'مونث', 'هذا', 'هذه', 'HeShe')}
 	else {currentTest = new LanguageTypeTest('مثنى مذكر', 'مثنى مونث', 'هذان', 'هاتان', 'Double')}
+	logName = 'LanguageTypeLog'
 }
 
 document.getElementById('pasteLog').addEventListener('click', async function() {
 	let text = 'Date: '+ new Date(Date.now()).toLocaleString()
-	const logs = JSON.parse(getCookie('log'))
+	const logs = JSON.parse(getCookie(logName))
 	if (logs.length !== 0) {
 		logs.forEach(log => { text += '\n\n' + log})
 		await navigator.clipboard.writeText(text)
@@ -237,13 +239,13 @@ document.getElementById('reset').addEventListener('click', function() {
 	location.href='../'
 })
 
-if (getCookie('log') === null) {
+if (getCookie(logName) === null) {
 	deleteCookies()
 	setCookie('questions', currentTest.questions)
 	setCookie('correct', currentTest.correct)
 	setCookie('usedNames', JSON.stringify(currentTest.usedNames))
 	setCookie('lastUsedName', currentTest.lastUsedName)
-	setCookie('log', '[]')
+	setCookie(logName, '[]', '/')
 } else {
 	currentTest.questions = parseInt(getCookie('questions'))
 	currentTest.correct = parseInt(getCookie('correct'))
@@ -253,17 +255,17 @@ if (getCookie('log') === null) {
 	if (getCookie('answer') !== null) {
 		const q = currentTest.question
 		const a = JSON.parse(getCookie('answer'))
-		const l = JSON.parse(getCookie('log'))
+		const l = JSON.parse(getCookie(logName))
 		if (JSON.parse(getCookie('answer')).length === 1) {
 			currentTest.VerifyAnswer(1,a)
 			setCookie('questions', currentTest.questions)
 			setCookie('correct', currentTest.correct)
 			if (!currentTest.answer) {
 				l.push(q.slice(2, q.indexOf('.')) + ': ' + a[0] + ' 🔴')
-				setCookie('log', JSON.stringify(l))
+				setCookie(logName, JSON.stringify(l), '/')
 				currentTest.question = ''
-				setCookie('question', '', new Date(0))
-				setCookie('answer', '', new Date(0))
+				setCookie('question', '', '', new Date(0))
+				setCookie('answer', '', '', new Date(0))
 				if (q[0] === 'M') {
 					alert(`غلط!
 الاجابة هى: ${currentTest.m0}`)
@@ -288,10 +290,10 @@ if (getCookie('log') === null) {
 الاجابة هى: ${currentTest.f1}`)
 				}
 			}
-			setCookie('log', JSON.stringify(l))
+			setCookie(logName, JSON.stringify(l), '/')
 			currentTest.question = ''
-			setCookie('question', '', new Date(0))
-			setCookie('answer', '', new Date(0))
+			setCookie('question', '', '', new Date(0))
+			setCookie('answer', '', '', new Date(0))
 		}
 	}
 }

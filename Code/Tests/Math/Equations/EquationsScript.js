@@ -1,15 +1,15 @@
 import {Test} from '../../TestsClass.js'
 
 function getCookie(name) {
-	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'))
+	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]*)'))
 	return cookie ? cookie[2]: null}
-function setCookie(name, value='', expires=new Date(Date.now() + 365*24*60*60*1000)) {
-	document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`
-}
+function setCookie(name, value='', path='', expires=new Date(Date.now() + 31536000000)) {
+	if (path == '/') {document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=/`}
+	else{document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`}}
 function deleteCookies() {
 	if (!document.cookie) return
 	document.cookie.split('; ').forEach(function(cookie) {
-		setCookie(cookie.split('=')[0], '', new Date(0))
+		setCookie(cookie.split('=')[0], '', '', new Date(0))
 	})}
 
 export class mathEquationsTest extends Test {
@@ -44,7 +44,9 @@ export class mathEquationsTest extends Test {
 
 	VerifyAnswer(question, answer) {
 		this.questions += 1
-		this.answer = answer === eval(question)
+		console.log(answer, typeof answer)
+		console.log(eval(question), typeof eval(question))
+		this.answer = answer == eval(question)
 		if (this.answer) {this.correct += 1}
 	}
 }
@@ -52,7 +54,7 @@ let currentTest = new mathEquationsTest()
 
 document.getElementById('pasteLog').addEventListener('click', async function() {
 	let text = 'Date: '+ new Date(Date.now()).toLocaleString()
-	const logs = JSON.parse(getCookie('log'))
+	const logs = JSON.parse(getCookie('MathEquationsLog'))
 	if (logs.length != 0) {
 		logs.forEach(log => { text += '\n\n' + log})
 		await navigator.clipboard.writeText(text);alert("The Logs Have Been Successfully Copied")}
@@ -64,11 +66,11 @@ document.getElementById('reset').addEventListener('click', function() {
 	location.href='../'
 })
 
-if (getCookie('log') === null) {
+if (getCookie('MathEquationsLog') === null) {
 	deleteCookies()
 	setCookie('questions', currentTest.questions)
 	setCookie('correct', currentTest.correct)
-	setCookie('log', '[]')
+	setCookie('MathEquationsLog', '[]', '/')
 } else {
 	currentTest.questions = parseInt(getCookie('questions'))
 	currentTest.correct = parseInt(getCookie('correct'))
@@ -94,7 +96,7 @@ if (getCookie('log') === null) {
 		}
 		q = q[0] + ' ' + q[1] + ' ' + q [2]
 		const a = getCookie('answer')
-		const l = JSON.parse(getCookie('log'))
+		const l = JSON.parse(getCookie('MathEquationsLog'))
 		currentTest.VerifyAnswer(q, a)
 		setCookie('questions', currentTest.questions)
 		setCookie('correct', currentTest.correct)
@@ -107,10 +109,10 @@ if (getCookie('log') === null) {
 			alert(`غلط!
 الاجابة هى: \u202A${q} = ${eval(q)}\u202C`)
 		}
-		setCookie('log', JSON.stringify(l))
+		setCookie('MathEquationsLog', JSON.stringify(l), '/')
 		currentTest.question = ''
-		setCookie('question', '', new Date(0))
-		setCookie('answer', '', new Date(0))
+		setCookie('question', '', '', new Date(0))
+		setCookie('answer', '', '', new Date(0))
 	}
 }
 

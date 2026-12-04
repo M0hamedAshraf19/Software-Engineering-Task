@@ -35,15 +35,15 @@ const d = {
 let nums = Object.keys(d)
 
 function getCookie(name) {
-	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'))
+	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]*)'))
 	return cookie ? cookie[2]: null}
-function setCookie(name, value='', expires=new Date(Date.now() + 365*24*60*60*1000)) {
-	document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`
-}
+function setCookie(name, value='', path='', expires=new Date(Date.now() + 31536000000)) {
+	if (path == '/') {document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=/`}
+	else{document.cookie=`${name}=${value}; expires=${expires.toUTCString()}; path=${window.location.pathname}`}}
 function deleteCookies() {
 	if (!document.cookie) return
 	document.cookie.split('; ').forEach(function(cookie) {
-		setCookie(cookie.split('=')[0], '', new Date(0))
+		setCookie(cookie.split('=')[0], '', '', new Date(0))
 	})}
 
 export class mathWritingTest extends Test {
@@ -61,7 +61,7 @@ let currentTest = new mathWritingTest()
 
 document.getElementById('pasteLog').addEventListener('click', async function() {
 	let text = 'Date: '+ new Date(Date.now()).toLocaleString()
-	const logs = JSON.parse(getCookie('log'))
+	const logs = JSON.parse(getCookie('MathWritingLog'))
 	if (logs.length !== 0) {
 		logs.forEach(log => { text += '\n\n' + log})
 		await navigator.clipboard.writeText(text)
@@ -74,10 +74,10 @@ document.getElementById('reset').addEventListener('click', function() {
 	location.href='../'
 })
 
-if (getCookie('log') === null) {
+if (getCookie('MathWritingLog') === null) {
 	setCookie('questions', currentTest.questions)
 	setCookie('correct', currentTest.correct)
-	setCookie('log', '[]')
+	setCookie('MathWritingLog', '[]', '/')
 } else {
 	currentTest.questions = parseInt(getCookie('questions'))
 	currentTest.correct = parseInt(getCookie('correct'))
@@ -85,7 +85,7 @@ if (getCookie('log') === null) {
 	if (getCookie('answer') !== null) {
 		const q = currentTest.question
 		const a = getCookie('answer')
-		const l = JSON.parse(getCookie('log'))
+		const l = JSON.parse(getCookie('MathWritingLog'))
 		currentTest.VerifyAnswer(a)
 		setCookie('questions', currentTest.questions)
 		setCookie('correct', currentTest.correct)
@@ -98,7 +98,7 @@ if (getCookie('log') === null) {
 			alert(`غلط!
 الاجابة هى: ${d[q]}`)
 		}
-		setCookie('log', JSON.stringify(l))
+		setCookie('MathWritingLog', JSON.stringify(l), '/')
 		currentTest.question = ''
 		setCookie('question', '', new Date(0))
 		setCookie('answer', '', new Date(0))

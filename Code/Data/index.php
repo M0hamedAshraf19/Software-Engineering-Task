@@ -20,3 +20,5 @@
 </p>
 </body>
 </html>
+
+document.cookie = `MathWritingLog=;expires=${new Date(0).toUTCString()};path=/`
