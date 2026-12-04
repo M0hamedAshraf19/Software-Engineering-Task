@@ -168,13 +168,13 @@ export class LanguageTypeTest extends Test {
 		if (mode === 0) {
 			if (Math.floor(Math.random() * 2) === 0) {
 				document.getElementById('typeOptions').innerHTML=`
-				<button>${this.m0}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<button>${this.m0}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Or&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 				<button>${this.f0}</button><br><br>
 				<img src='../Images/${this.imgDir}/${this.question}' style='width: 50%; max-height: 450px; object-fit: contain;'>
 				`
 			} else {
 				document.getElementById('typeOptions').innerHTML=`
-				<button>${this.f0}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<button>${this.f0}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Or&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 				<button>${this.m0}</button><br><br>
 				<img src='../Images/${this.imgDir}/${this.question}' style='width: 50%; max-height: 450px; object-fit: contain;'>
 				`
@@ -183,13 +183,13 @@ export class LanguageTypeTest extends Test {
 		else {
 			if (Math.floor(Math.random() * 2) === 0) {
 				document.getElementById('typeOptions').innerHTML=`
-				<button>${this.m1}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<button>${this.m1}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Or&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 				<button>${this.f1}</button><br><br>
 				<img src='../Images/${this.imgDir}/${this.question}' style='width: 50%; max-height: 450px; object-fit: contain;'>
 				`
 			} else {
 				document.getElementById('typeOptions').innerHTML=`
-				<button>${this.f1}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;او&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<button>${this.f1}</button>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Or&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 				<button>${this.m1}</button><br><br>
 				<img src='../Images/${this.imgDir}/${this.question}' style='width: 50%; max-height: 450px; object-fit: contain;'>
 				`
@@ -267,11 +267,11 @@ if (getCookie(logName) === null) {
 				setCookie('question', '', '', new Date(0))
 				setCookie('answer', '', '', new Date(0))
 				if (q[0] === 'M') {
-					alert(`غلط!
-الاجابة هى: ${currentTest.m0}`)
+					alert(`Wrong!
+The Answer is ${currentTest.m0}`)
 				} else {
-					alert(`غلط!
-الاجابة هى: ${currentTest.f0}`)
+					alert(`Wrong!
+The Answer is ${currentTest.f0}`)
 				}
 			}
 		} else {
@@ -283,11 +283,11 @@ if (getCookie(logName) === null) {
 			} else {
 				l.push(q.slice(2, q.indexOf('.')) + ': \u2067' + a[0] + '\u2069, \u2067' + a[1] + '\u2069 🔴')
 				if (q[0] === 'M') {
-					alert(`غلط!
-الاجابة هى: ${currentTest.m1}`)
+					alert(`Wrong!
+The Answer is ${currentTest.m1}`)
 				} else {
-					alert(`غلط!
-الاجابة هى: ${currentTest.f1}`)
+					alert(`Wrong!
+The Answer is ${currentTest.f1}`)
 				}
 			}
 			setCookie(logName, JSON.stringify(l), '/')
@@ -335,7 +335,7 @@ loadFileNames().then(() => {
 			if (answer) {
 				setCookie('answer', JSON.stringify([answer]))
 				location.reload()
-			} else {alert('عليك أن تكتب')}
+			} else {alert('You Must Write!')}
 			})
 			document.addEventListener('keydown', function(e) { if (e.key === 'Enter') {
 				e.preventDefault()
@@ -343,7 +343,7 @@ loadFileNames().then(() => {
 				if (answer) {
 					setCookie('answer', JSON.stringify([answer]))
 					location.reload()
-				} else {alert('عليك أن تكتب')}
+				} else {alert('You Must Write!')}
 			}})
 		}
 	} else {
@@ -367,7 +367,7 @@ loadFileNames().then(() => {
 					answer1.push(answer0)
 					setCookie('answer', JSON.stringify(answer1))
 					location.reload()
-				} else {alert('عليك أن تكتب')}
+				} else {alert('You Must Write!')}
 			})
 			document.addEventListener('keydown', function(e) { if (e.key === 'Enter') {
 				e.preventDefault()
@@ -377,7 +377,7 @@ loadFileNames().then(() => {
 					answer1.push(answer0)
 					setCookie('answer', JSON.stringify(answer1))
 					location.reload()
-				} else {alert('عليك أن تكتب')}
+				} else {alert('You Must Write!')}
 			}})
 		}
 	}

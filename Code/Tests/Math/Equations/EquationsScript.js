@@ -106,8 +106,8 @@ if (getCookie('MathEquationsLog') === null) {
 		}
 		else {
 			l.push(q + ' = ' + a + ' 🔴')
-			alert(`غلط!
-الاجابة هى: \u202A${q} = ${eval(q)}\u202C`)
+			alert(`Wrong!
+The Answer is \u202A${q} = ${eval(q)}\u202C`)
 		}
 		setCookie('MathEquationsLog', JSON.stringify(l), '/')
 		currentTest.question = ''
@@ -153,7 +153,7 @@ if (getCookie('display') === null) {
 				selectedOPs.push(checkbox.value)
 			})
 			if (selectedOPs.length === 0) {
-				alert('عليك أن تختار')
+				alert('You Must Choose!')
 				return
 			}
 			setCookie('OPs', JSON.stringify(selectedOPs))
@@ -168,7 +168,7 @@ if (getCookie('display') === null) {
 					selectedOPs.push(checkbox.value)
 				})
 				if (selectedOPs.length === 0) {
-					alert('عليك أن تختار')
+					alert('You Must Choose!')
 					return
 				}
 				setCookie('OPs', JSON.stringify(selectedOPs))
@@ -222,7 +222,7 @@ if (getCookie('display') === null) {
 					setCookie('answer', answer)
 					location.reload()
 				} else {
-					alert('عليك أن تكتب')
+					alert('You Must Write!')
 				}
 			})
 			document.addEventListener('keydown', function(e) {
@@ -233,7 +233,7 @@ if (getCookie('display') === null) {
 						setCookie('answer', answer)
 						location.reload()
 					} else {
-						alert('عليك أن تكتب')
+						alert('You Must Write!')
 					}
 				}
 			})

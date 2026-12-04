@@ -95,8 +95,8 @@ if (getCookie('MathWritingLog') === null) {
 		}
 		else {
 			l.push(q + ': ' + a + ' 🔴')
-			alert(`غلط!
-الاجابة هى: ${d[q]}`)
+			alert(`Wrong!
+The Answer is ${d[q]}`)
 		}
 		setCookie('MathWritingLog', JSON.stringify(l), '/')
 		currentTest.question = ''
@@ -125,7 +125,7 @@ el.querySelector('form').addEventListener('submit', function(e) {
 		setCookie('answer', answer)
 		location.reload()
 	} else {
-		alert('عليك أن تكتب')
+		alert('You Must Write!')
 	}
 })
 document.addEventListener('keydown', function(e) {
@@ -136,7 +136,7 @@ document.addEventListener('keydown', function(e) {
 			setCookie('answer', answer)
 			location.reload()
 		} else {
-			alert('عليك أن تكتب')
+			alert('You Must Write!')
 		}
 	}
 })

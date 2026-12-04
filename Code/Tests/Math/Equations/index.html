@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>معادلات</title>
+		<title>Equations</title>
 		<meta charset=UTF-8>
 		<meta name='viewport' content='width=device-width, initial-scale=1.0'>
 		<link rel='stylesheet' href='../../../Styles/Mobile.css' media='(max-width: 767px)'>
@@ -13,18 +13,18 @@
 		<div id=score></div>
 
 		<div id=chooseDisplay>
-			<b>اختر طريقة العرض</b><br><br>
+			<b>Choose the Display Method</b><br><br>
 			<form>
 				<select name=display>
-					<option value=V selected>رأسى</option>
-					<option value=H>أفقى</option>
+					<option value=V selected>Vertical</option>
+					<option value=H>Horizontal</option>
 				</select><br><br>
 				<input type=submit disabled value=Ok>
 			</form>
 		</div>
 
 		<div id=chooseOP>
-			<b>اختر العملية(ات)</b><br>
+			<b>Choose the Operation(s)</b><br>
 			<form>
 				<input type=checkbox name=OPs[] value=+>+<br>
 				<input type=checkbox name=OPs[] value=->-&nbsp;<br>
@@ -35,7 +35,7 @@
 
 		<div id=setMultiplication>
 			<form>
-				<b>ابدأ الضرب من</b><br>
+				<b>Begin Multiplication from</b><br>
 				<select name=multiplyBegin>
 					<option value=1 selected>1</option>
 					<option value=2>2</option>
@@ -47,7 +47,7 @@
 					<option value=8>8</option>
 					<option value=9>9</option>
 				</select><br>
-				<b>أنهيه عند</b><br>
+				<b>End It at</b><br>
 				<select name=multiplyEnd>
 					<option value=1>1</option>
 					<option value=2>2</option>
@@ -72,9 +72,9 @@
 		</div><br>
 
 		<div id=buttons>
-			<button id=reset>إعادة</button>
+			<button id=reset>Reset</button>
 			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-			<button id=pasteLog>السجل</button>
+			<button id=pasteLog>Log</button>
 		</div>
 
 		<script src='EquationsScript.js' type='module'></script>
