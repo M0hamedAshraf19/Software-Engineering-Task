@@ -22,11 +22,11 @@
 				if (isset($_POST['Log']))
 				{
 					$log = json_decode($_COOKIE[$_POST['Log']]);
-					echo"<div id = ItemsList>";
+					echo"<hr><div id = ItemsList>";
 					foreach ($log as $i) {echo $i.'<br><br>';}
 					echo'</div>';
 				}
-			} else {echo 'No Logs Have Been Made Yet!<br><br>';}
+			} else {echo "No Logs Have Been Made Yet!&nbsp;&nbsp;&nbsp;<a href='../../Tests'><button>Go to the Tests?</button></a><br><br>";}
 		?>
 		<a href='index.html'>
 			<button>Logs</button>
