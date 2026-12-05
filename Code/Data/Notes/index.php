@@ -21,7 +21,7 @@
 		<a href='Add.php'>
 			<button>Add a Note</button>
 		</a><br><br>
-		<a href='..\index.php'>
+		<a href='..\index.html'>
 			<button>Data</button>
 		</a>
 	</body>
