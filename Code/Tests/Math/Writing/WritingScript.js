@@ -1,6 +1,6 @@
 import {Test} from '../../TestsClass.js'
 
-const d = {
+const dict = {
 	'0': 'صفر',
 	'1': 'واحد',
 	'2': 'اثنان',
@@ -32,7 +32,7 @@ const d = {
 	'800': 'ثمانمائة',
 	'900': 'تسعمائة'
 }
-let nums = Object.keys(d)
+let nums = Object.keys(dict)
 
 function getCookie(name) {
 	const cookie=document.cookie.match(new RegExp('(^| )' + name + '=([^;]*)'))
@@ -53,7 +53,7 @@ export class mathWritingTest extends Test {
 
 	VerifyAnswer(answer) {
 		this.questions += 1
-		this.answer = answer === d[this.question]
+		this.answer = answer === dict[this.question]
 		if (this.answer) {this.correct += 1}
 	}
 }
@@ -100,7 +100,7 @@ if (getCookie('questions') === null) {
 		else {
 			l.push(q + ': ' + a + ' 🔴')
 			alert(`Wrong!
-The Answer is ${d[q]}`)
+The Answer is ${dict[q]}`)
 		}
 		const d = new Date()
 		d.setHours(24, 0, 0, 0)
