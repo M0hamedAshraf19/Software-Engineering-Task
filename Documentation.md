@@ -10,7 +10,7 @@
 
 			| __Functional__ | __Non-Functional__ |
 			|:---|:---|
-			| As a user, I want to generate unique tests according to predefined rules so I can administer them faster and easier. | As a user, I want to access the site using a secure (HTTPS) connection. |
+			| As a user, I want to generate unique tests according to predefined rules so I can administer them faster and easier. | As a user, I want to access the site using a secure connection. |
 			| As a user, I want to record the answers given by my students and get a score for each given test. | As a user, I want to get a written record of the performance on a test when it's finished so I can review it later. |
 			| As a user, I want to save the notes I write about my students to read them later. | As a user, I want to administer a new test in under a minute to not waste time. |
 
@@ -221,8 +221,8 @@
 
 		1. The site (__in a purely static form__) was hosted at GitHub and was live at this github.io [page](https://specialsupportsuite.github.io/EducationSupportSystem/).
 
-		2. That link was given to a few known friends and relatives to use before its full release for the purpose of beta testing and providing feedback.
+		2. That link was given to a few known friends and relatives to use before its full release for the purpose of beta testing and collecting feedback.
 		
 		3. A localhost server currently hosts the full site (__including dynamic content and functions__).
 
-		4. Access to the server was provided to a few known friends and relatives to use before its full release for the purpose of beta testing and providing feedback.
+		4. Access to that server was provided to a few known friends and relatives to use before its full release for the purpose of beta testing and collecting feedback.
