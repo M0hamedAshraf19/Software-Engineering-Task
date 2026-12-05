@@ -31,7 +31,7 @@
 					if ($status !== 0) {echo "Error!<br>";}
 					echo "<img src = Visualization.png width='500' height='350'></img><br><br>";
 				}
-			} else {echo 'No Logs Have Been Made Yet!<br><br>';}
+			} else {echo "No Logs Have Been Made Yet!&nbsp;&nbsp;&nbsp;<a href='../../Tests'><button>Go to the Tests?</button></a><br><br>";}
 		?>
 		<a href='index.html'>
 			<button>Logs</button>

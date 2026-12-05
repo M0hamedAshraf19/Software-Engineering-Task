@@ -12,14 +12,12 @@
 		<?php
 			if (isset($_POST['Note'])) {
 				$noteName   = date('m-d-y') . ' ('.$_POST['Type']. ')';
-				$noteContents = $_POST['Note'];
-				$newContents = [];
-				$oldContents = json_decode(file_get_contents('Notes.json'), true);
-				if (!empty($oldContents)) {$newContents = $oldContents;}
-				if (!isset($_POST['Overwrite']) && array_key_exists($noteName, $newContents)) {
+				$newContents = $_POST['Note'];
+				$currentContents = json_decode(file_get_contents('Notes.json'), true);
+				if (!isset($_POST['Overwrite']) && array_key_exists($noteName, $currentContents)) {
 					echo "<form method='post'>
 					This Note Already Exists. Do You Want to Overwrite It?<br><br>
-					<input type='hidden' name='Note' value='{$noteContents}'>
+					<input type='hidden' name='Note' value='{$newContents}'>
 					<input type='hidden' name='Type' value={$_POST['Type']}>
 					<input type='submit' name='Overwrite' value='Yes'/>
 					</form>
@@ -28,9 +26,9 @@
 					</form>";
 				}
 				else {
-					$newContents[$noteName] = $noteContents;
-					ksort($newContents, SORT_NATURAL);
-					$json = json_encode($newContents, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+					$currentContents[$noteName] = $newContents;
+					ksort($currentContents, SORT_NATURAL);
+					$json = json_encode($currentContents, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 					$json = preg_replace_callback('/^( {4})+/m', fn($text) => str_repeat("\t", strlen($text[0]) / 4), $json);
 					file_put_contents('Notes.json', $json);
 					if ($_SERVER['REQUEST_METHOD'] === 'POST') {header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'), true, 303); exit;}
@@ -44,7 +42,7 @@
 				</select>&nbsp;&nbsp;<input type='submit' name='0' value='Ok'/></form>";
 			}
 		?>
-		<a href='index.html'>
+		<a href='index.php'>
 			<button>Notes</button>
 		</a>
 	</body>

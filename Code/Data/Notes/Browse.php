@@ -38,7 +38,7 @@
 				}
 			} else {echo "No Notes Have Been Made Yet!&nbsp;&nbsp;&nbsp;<a href='Add.php'><button>Add a Note?</button></a><br><br>";}
 		?>
-		<a href='index.html'>
+		<a href='index.php'>
 			<button>Notes</button>
 		</a>
 	</body>

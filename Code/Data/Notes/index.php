@@ -9,6 +9,10 @@
 		<link rel='stylesheet' href='../../Styles/Desktop.css' media='(min-width: 1024px)'>
 		<link type='image/x-icon' rel='icon' href='../../Icon/Favicon.ico'>
 	</head>
+	<?php
+		$file = 'Notes.json';
+		if (!file_exists($file)) {$data = new stdClass;file_put_contents($file,json_encode($data));}
+	?>
 	<body>
 		<h1>Notes</h1>
 		<a href='Browse.php'>
@@ -17,7 +21,7 @@
 		<a href='Add.php'>
 			<button>Add a Note</button>
 		</a><br><br>
-		<a href='..\index.html'>
+		<a href='..\index.php'>
 			<button>Data</button>
 		</a>
 	</body>

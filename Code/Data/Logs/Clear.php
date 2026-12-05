@@ -27,7 +27,7 @@
 				if (isset($_COOKIE['LanguageSelectLog'])) {echo "<option value='LanguageSelectLog'>Language Selection</option>";}
 				if (isset($_COOKIE['LanguageTypeLog'])) {echo "<option value='LanguageTypeLog'>Language Typing</option>";}
 				echo"</select>&nbsp;&nbsp;<input type='submit' name = '0' value='Ok'/></form>";
-			} else {echo 'No Logs Have Been Made Yet!<br><br>';}
+			} else {echo "No Logs Have Been Made Yet!&nbsp;&nbsp;&nbsp;<a href='../../Tests'><button>Go to the Tests?</button></a><br><br>";}
 		?>
 		<a href='index.html'>
 			<button>Logs</button>
