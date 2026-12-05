@@ -12,10 +12,10 @@
 	<body>
 		<h1>Choose</h1>
 		<a href='Select'>
-			<button onclick="document.cookie = 'langTest=Select;path=/Tests/Language/'">Selection</button>
+			<button onclick="document.cookie = `langTest=Select;path=location.pathname.replace(/[^/]*$/, '')`">Selection</button>
 		</a><br><br>
 		<a href='Type'>
-			<button onclick="document.cookie = 'langTest=Type;path=/Tests/Language/'">Typing</button>
+			<button onclick="document.cookie = `langTest=Type;path=location.pathname.replace(/[^/]*$/, '')`">Typing</button>
 		</a><br><br>
 		<a href='index.html'>
 			<button>Language</button>

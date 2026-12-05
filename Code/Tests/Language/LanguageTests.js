@@ -233,19 +233,23 @@ document.getElementById('pasteLog').addEventListener('click', async function() {
 })
 document.getElementById('reset').addEventListener('click', function() {
 	deleteCookies()
-	document.cookie = `langMode=;expires=${new Date(0).toUTCString()};path=/Tests/Language/`
-	document.cookie = `langTest=;expires=${new Date(0).toUTCString()};path=/Tests/Language/`
+	document.cookie = `langMode=;expires=${new Date(0).toUTCString()};path=location.pathname.replace(/[^/]*$/, '')`
+	document.cookie = `langTest=;expires=${new Date(0).toUTCString()};path=location.pathname.replace(/[^/]*$/, '')`
 	document.querySelectorAll('form').forEach(function(form) {form.reset()})
 	location.href='../'
 })
 
 if (getCookie(logName) === null) {
+	const d = new Date()
+	d.setHours(24, 0, 0, 0)
+	setCookie(logName, '[]', '/', d)
+}
+if (getCookie('questions') === null) {
 	deleteCookies()
 	setCookie('questions', currentTest.questions)
 	setCookie('correct', currentTest.correct)
 	setCookie('usedNames', JSON.stringify(currentTest.usedNames))
 	setCookie('lastUsedName', currentTest.lastUsedName)
-	setCookie(logName, '[]', '/')
 } else {
 	currentTest.questions = parseInt(getCookie('questions'))
 	currentTest.correct = parseInt(getCookie('correct'))
@@ -262,7 +266,9 @@ if (getCookie(logName) === null) {
 			setCookie('correct', currentTest.correct)
 			if (!currentTest.answer) {
 				l.push(q.slice(2, q.indexOf('.')) + ': ' + a[0] + ' 🔴')
-				setCookie(logName, JSON.stringify(l), '/')
+				const d = new Date()
+				d.setHours(24, 0, 0, 0)
+				setCookie(logName, JSON.stringify(l), '/', d)
 				currentTest.question = ''
 				setCookie('question', '', '', new Date(0))
 				setCookie('answer', '', '', new Date(0))
@@ -290,7 +296,9 @@ The Answer is ${currentTest.m1}`)
 The Answer is ${currentTest.f1}`)
 				}
 			}
-			setCookie(logName, JSON.stringify(l), '/')
+			const d = new Date()
+			d.setHours(24, 0, 0, 0)
+			setCookie(logName, JSON.stringify(l), '/', d)
 			currentTest.question = ''
 			setCookie('question', '', '', new Date(0))
 			setCookie('answer', '', '', new Date(0))

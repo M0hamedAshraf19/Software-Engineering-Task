@@ -75,9 +75,13 @@ document.getElementById('reset').addEventListener('click', function() {
 })
 
 if (getCookie('MathWritingLog') === null) {
+	const d = new Date()
+	d.setHours(24, 0, 0, 0)
+	setCookie('MathWritingLog', '[]', '/', d)
+}
+if (getCookie('questions') === null) {
 	setCookie('questions', currentTest.questions)
 	setCookie('correct', currentTest.correct)
-	setCookie('MathWritingLog', '[]', '/')
 } else {
 	currentTest.questions = parseInt(getCookie('questions'))
 	currentTest.correct = parseInt(getCookie('correct'))
@@ -98,7 +102,9 @@ if (getCookie('MathWritingLog') === null) {
 			alert(`Wrong!
 The Answer is ${d[q]}`)
 		}
-		setCookie('MathWritingLog', JSON.stringify(l), '/')
+		const d = new Date()
+		d.setHours(24, 0, 0, 0)
+		setCookie('MathWritingLog', JSON.stringify(l), '/', d)
 		currentTest.question = ''
 		setCookie('question', '', new Date(0))
 		setCookie('answer', '', new Date(0))

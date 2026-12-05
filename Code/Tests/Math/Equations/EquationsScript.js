@@ -44,8 +44,6 @@ export class mathEquationsTest extends Test {
 
 	VerifyAnswer(question, answer) {
 		this.questions += 1
-		console.log(answer, typeof answer)
-		console.log(eval(question), typeof eval(question))
 		this.answer = answer == eval(question)
 		if (this.answer) {this.correct += 1}
 	}
@@ -66,11 +64,17 @@ document.getElementById('reset').addEventListener('click', function() {
 	location.href='../'
 })
 
+
 if (getCookie('MathEquationsLog') === null) {
+	const d = new Date()
+	d.setHours(24, 0, 0, 0)
+	setCookie('MathEquationsLog', '[]', '/')
+}
+if (getCookie('questions') === null) {
 	deleteCookies()
 	setCookie('questions', currentTest.questions)
 	setCookie('correct', currentTest.correct)
-	setCookie('MathEquationsLog', '[]', '/')
+	
 } else {
 	currentTest.questions = parseInt(getCookie('questions'))
 	currentTest.correct = parseInt(getCookie('correct'))
@@ -109,7 +113,9 @@ if (getCookie('MathEquationsLog') === null) {
 			alert(`Wrong!
 The Answer is \u202A${q} = ${eval(q)}\u202C`)
 		}
-		setCookie('MathEquationsLog', JSON.stringify(l), '/')
+		const d = new Date()
+		d.setHours(24, 0, 0, 0)
+		setCookie('MathEquationsLog', JSON.stringify(l), '/', d)
 		currentTest.question = ''
 		setCookie('question', '', '', new Date(0))
 		setCookie('answer', '', '', new Date(0))
@@ -207,7 +213,6 @@ if (getCookie('display') === null) {
 				setCookie('question', JSON.stringify(currentTest.question))
 			}
 			q = currentTest.question
-			console.log(q)
 			if (getCookie('display') === 'H') {
 				document.getElementById('question').innerHTML=`${q[0]+q[1]+q[2]}`
 			} else {
