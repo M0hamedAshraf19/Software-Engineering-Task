@@ -1,4 +1,4 @@
-# __Software Engineering Task__
+# __Education Support System__
 
 - ## __Problem__:
 	Some kids (__especially those with special needs__) require a lot of repetition when learning new information or skills. Traditional education methods like pen and paper can make this process slow and inefficient while also lacking in interactivity and ease of improvement.
